@@ -1,0 +1,16 @@
+# Derleme çıktıları
+target/
+out/
+*.class
+
+# Çalışırken oluşan veritabanı ve yedekler (program ilk açılışta kendisi oluşturur)
+*.db
+*.db-journal
+yedekler/
+
+# IDE dosyaları
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
