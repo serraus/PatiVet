@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>PatiVet - Veritabanı Şeması</title>
+<style>
+  body { margin: 0; background: #FFF8F1; font-family: "Segoe UI", Nunito, Arial, sans-serif; color: #4A3F35; }
+  header { padding: 28px 40px 8px; }
+  h1 { margin: 0; font-size: 28px; }
+  p { margin: 6px 0 0; color: #9A8C80; }
+  .kart { margin: 20px 40px 40px; background: #fff; border-radius: 22px; padding: 24px;
+          box-shadow: 0 4px 14px rgba(150,110,80,.12); overflow: auto; }
+  .lejant { display: flex; gap: 18px; flex-wrap: wrap; margin: 14px 40px 0; font-size: 14px; }
+  .lejant span { padding: 4px 12px; border-radius: 99px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PatiVet · Veritabanı şeması</h1>
+  <p>15 tablo, 5 görünüm. Çizgilerdeki işaretler: || = bir, o{ = sıfır veya çok.</p>
+</header>
+<div class="lejant">
+  <span style="background:#E9E2FB">İnsanlar: sahipler, veterinerler, kullanıcılar</span>
+  <span style="background:#FFF1C9">Müsaitlik: çalışma saatleri, izinler</span>
+  <span style="background:#F9E0EA">İşleyiş: işlem günlüğü, ödemeler</span>
+  <span style="background:#E2F0FB">Güvenlik ve kalite: erişim kayıtları, anketler, hekim başarıları</span>
+  <span style="background:#FFE3D6">Hayvan bilgisi: türler, ırklar, hayvanlar</span>
+  <span style="background:#DDF3E8">Sağlık kayıtları: muayeneler, aşılar</span>
+</div>
+<div class="kart"><pre class="mermaid">
+erDiagram
+  SAHIPLER ||--o{ HAYVANLAR : "sahibidir"
+  TURLER ||--o{ IRKLAR : "içerir"
+  IRKLAR ||--o{ HAYVANLAR : "cinsidir"
+  HAYVANLAR ||--o{ MUAYENELER : "muayene olur"
+  VETERINERLER ||--o{ MUAYENELER : "yapar"
+  HAYVANLAR ||--o{ ASILAR : "aşılanır"
+  VETERINERLER ||--o{ CALISMA_SAATLERI : "çalışır"
+  VETERINERLER ||--o{ IZINLER : "izin alır"
+  VETERINERLER |o--o| KULLANICILAR : "hesabı"
+  MUAYENELER ||--o{ ODEMELER : "ödenir"
+  VETERINERLER ||--o{ HEKIM_BASARILARI : "kazanır"
+  MUAYENELER ||--o| ANKETLER : "değerlendirilir"
+  VETERINERLER ||--o{ ANKETLER : "puanlanır"
+  KULLANICILAR |o--o{ ERISIM_KAYITLARI : "erişir"
+
+  SAHIPLER {
+    int id PK
+    text tc_no UK
+    text ad
+    text soyad
+    text telefon
+    text email
+    text adres
+    text kayit_tarihi
+    text kvkk_onay
+  }
+  VETERINERLER {
+    int id PK
+    text ad
+    text soyad
+    text telefon
+    text uzmanlik
+    text renk
+    real muayene_ucreti
+    text ozgecmis
+    text mezun_okul
+    int baslama_yili
+  }
+  CALISMA_SAATLERI {
+    int id PK
+    int veteriner_id FK
+    int gun
+    text baslangic
+    text bitis
+  }
+  IZINLER {
+    int id PK
+    int veteriner_id FK
+    text tarih
+    text aciklama
+  }
+  ODEMELER {
+    int id PK
+    int muayene_id FK
+    real tutar
+    text yontem
+    text kanal
+    text durum
+    text kart_son4
+    text zaman
+    text alan
+  }
+  ISLEM_GUNLUGU {
+    int id PK
+    text zaman
+    text kullanici
+    text islem
+  }
+  TURLER {
+    int id PK
+    text ad UK
+    text ikon
+  }
+  IRKLAR {
+    int id PK
+    int tur_id FK
+    text ad
+    text aciklama
+    text omur
+    text boyut
+    text renk
+  }
+  HAYVANLAR {
+    int id PK
+    int sahip_id FK
+    int irk_id FK
+    text ad
+    text cinsiyet
+    text dogum_tarihi
+    real kilo
+    text cip_no UK
+    int kisir
+    text saglik
+    text foto_yolu
+  }
+  MUAYENELER {
+    int id PK
+    int hayvan_id FK
+    int veteriner_id FK
+    text tarih
+    text saat
+    text teshis
+    text tedavi
+    real ates
+    real ucret
+    text durum
+    text kaynak
+  }
+  ASILAR {
+    int id PK
+    int hayvan_id FK
+    text asi_adi
+    text uygulama_tarihi
+    text sonraki_tarih
+  }
+  KULLANICILAR {
+    int id PK
+    text kullanici_adi UK
+    text sifre_hash
+    text rol
+    int veteriner_id FK
+    int aktif
+    int hatali_deneme
+    text kilit_bitis
+    text son_giris
+  }
+  HEKIM_BASARILARI {
+    int id PK
+    int veteriner_id FK
+    int yil
+    text tur
+    text baslik
+    text aciklama
+  }
+  ANKETLER {
+    int id PK
+    int muayene_id FK,UK
+    int veteriner_id FK
+    int puan_genel
+    int puan_hekim
+    int puan_temizlik
+    int puan_bekleme
+    int tavsiye
+    text yorum
+    int yayin_izni
+    text tarih
+  }
+  ERISIM_KAYITLARI {
+    int id PK
+    text zaman
+    int kullanici_id FK
+    text kullanici
+    text rol
+    text islem
+    text kayit_turu
+    int kayit_id
+    text aciklama
+  }
+</pre></div>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+      primaryColor: "#FFEFE3", primaryBorderColor: "#E8B89A", primaryTextColor: "#4A3F35",
+      lineColor: "#3E9E8A", tertiaryColor: "#FFF8F1", fontFamily: "Segoe UI, Nunito, Arial",
+      attributeBackgroundColorOdd: "#FFFFFF", attributeBackgroundColorEven: "#FFF8F1"
+    }
+  });
+</script>
+</body>
+</html>

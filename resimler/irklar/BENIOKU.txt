@@ -1,0 +1,32 @@
+IRK FOTOĞRAFLARI (isteğe bağlı)
+================================
+Bu klasöre aşağıdaki adlarla .jpg veya .png fotoğraf koyarsanız Irk Rehberi'nde
+çizim yerine gerçek fotoğraf görünür. Fotoğraf kare olmasa da olur, program ortadan kırpar.
+Telifsiz kaynaklar: pexels.com, unsplash.com, commons.wikimedia.org
+Yeni eklediğiniz ırklar için dosya adı: Türkçe harfler sadeleştirilir, boşluklar '-' olur.
+
+Kedi         Ankara Kedisi                      -> ankara-kedisi.jpg
+Kedi         British Shorthair                  -> british-shorthair.jpg
+Kedi         Scottish Fold                      -> scottish-fold.jpg
+Kedi         Sfenks                             -> sfenks.jpg
+Kedi         Tekir                              -> tekir.jpg
+Kedi         Van Kedisi                         -> van-kedisi.jpg
+Kedi         İran Kedisi                        -> iran-kedisi.jpg
+Köpek        Alman Kurdu                        -> alman-kurdu.jpg
+Köpek        Golden Retriever                   -> golden-retriever.jpg
+Köpek        Kangal                             -> kangal.jpg
+Köpek        Labrador Retriever                 -> labrador-retriever.jpg
+Köpek        Melez (Sokak Köpeği)               -> melez-sokak-kopegi.jpg
+Köpek        Pomeranian                         -> pomeranian.jpg
+Köpek        Pug                                -> pug.jpg
+Kuş          Jako Papağanı                      -> jako-papagani.jpg
+Kuş          Kanarya                            -> kanarya.jpg
+Kuş          Muhabbet Kuşu                      -> muhabbet-kusu.jpg
+Kuş          Sultan Papağanı                    -> sultan-papagani.jpg
+Tavşan       Aslan Baş                          -> aslan-bas.jpg
+Tavşan       Hollanda Lop                       -> hollanda-lop.jpg
+Tavşan       Rex Tavşanı                        -> rex-tavsani.jpg
+Hamster      Rus Cüce Hamsterı                  -> rus-cuce-hamsteri.jpg
+Hamster      Suriye Hamsterı                    -> suriye-hamsteri.jpg
+Kaplumbağa   Kara Kaplumbağası                  -> kara-kaplumbagasi.jpg
+Kaplumbağa   Kırmızı Yanaklı Su Kaplumbağası    -> kirmizi-yanakli-su-kaplumbagasi.jpg
